@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Patient Registration System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <!-- Welcome Section -->
+        <div class="jumbotron bg-light p-5 rounded-lg mb-4">
+            <h1 class="display-4"><i class="fas fa-clinic-medical"></i> Welcome</h1>
+            <p class="lead">Manage patient registrations efficiently with our modern healthcare system.</p>
+            <hr class="my-4">
+            <p>This application helps healthcare providers register, view, and manage patient information with ease.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+                <div class="card bg-primary text-white h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-users fa-3x mb-3"></i>
+                        <h5 class="card-title">Total Patients</h5>
+                        <h2 class="card-text">{{ total_patients }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <div class="card bg-success text-white h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-3x mb-3"></i>
+                        <h5 class="card-title">System Status</h5>
+                        <h2 class="card-text">Active</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-tachometer-alt"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('register') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-plus"></i> Register New Patient
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('view_patients') }}" class="btn btn-info w-100">
+                            <i class="fas fa-list"></i> View All Patients
+                        </a>
+                    </div>
+                    <div class="col-md-6">
+                        <a href="{{ url_for('search') }}" class="btn btn-warning w-100">
+                            <i class="fas fa-search"></i> Search Patient
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="card mt-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-star"></i> Features</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Simple and user-friendly registration form
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Complete patient information management
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Advanced search and filter capabilities
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Edit and delete patient records
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Secure data storage with MongoDB
+                    </li>
+                    <li class="list-group-item">
+                        <i class="fas fa-check text-success"></i> Responsive design for all devices
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

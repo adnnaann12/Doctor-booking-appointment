@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Register Patient - Patient Registration System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-user-plus"></i> Register New Patient</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('register') }}" id="registrationForm" novalidate>
+                    <!-- Name Field -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            <i class="fas fa-user"></i> Full Name <span class="text-danger">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="name" 
+                            name="name" 
+                            placeholder="Enter patient's full name"
+                            value="{{ patient_data.name if patient_data else '' }}"
+                            required
+                        >
+                        <small class="form-text text-muted">Enter the patient's full name</small>
+                    </div>
+
+                    <!-- Age Field -->
+                    <div class="mb-3">
+                        <label for="age" class="form-label">
+                            <i class="fas fa-birthday-cake"></i> Age <span class="text-danger">*</span>
+                        </label>
+                        <input 
+                            type="number" 
+                            class="form-control" 
+                            id="age" 
+                            name="age" 
+                            placeholder="Enter age (1-150)"
+                            min="1"
+                            max="150"
+                            value="{{ patient_data.age if patient_data else '' }}"
+                            required
+                        >
+                        <small class="form-text text-muted">Age must be between 1 and 150</small>
+                    </div>
+
+                    <!-- Gender Field -->
+                    <div class="mb-3">
+                        <label for="gender" class="form-label">
+                            <i class="fas fa-venus-mars"></i> Gender <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="">-- Select Gender --</option>
+                            <option value="Male" {% if patient_data and patient_data.gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if patient_data and patient_data.gender == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Other" {% if patient_data and patient_data.gender == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                        <small class="form-text text-muted">Select the patient's gender</small>
+                    </div>
+
+                    <!-- Phone Field -->
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">
+                            <i class="fas fa-phone"></i> Phone Number <span class="text-danger">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            class="form-control" 
+                            id="phone" 
+                            name="phone" 
+                            placeholder="Enter 10-15 digit phone number"
+                            value="{{ patient_data.phone if patient_data else '' }}"
+                            required
+                        >
+                        <small class="form-text text-muted">Valid phone: 10-15 digits (e.g., 03001234567)</small>
+                    </div>
+
+                    <!-- Disease Field -->
+                    <div class="mb-3">
+                        <label for="disease" class="form-label">
+                            <i class="fas fa-stethoscope"></i> Disease/Condition <span class="text-danger">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="disease" 
+                            name="disease" 
+                            placeholder="e.g., Diabetes, Hypertension, Migraine"
+                            value="{{ patient_data.disease if patient_data else '' }}"
+                            required
+                        >
+                        <small class="form-text text-muted">Enter the patient's medical condition or disease</small>
+                    </div>
+
+                    <!-- Address Field -->
+                    <div class="mb-3">
+                        <label for="address" class="form-label">
+                            <i class="fas fa-map-marker-alt"></i> Address <span class="text-danger">*</span>
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="address" 
+                            name="address" 
+                            rows="3" 
+                            placeholder="Enter full address"
+                            required
+                        >{{ patient_data.address if patient_data else '' }}</textarea>
+                        <small class="form-text text-muted">Enter the patient's complete address</small>
+                    </div>
+
+                    <!-- Required Fields Note -->
+                    <div class="alert alert-info mb-3">
+                        <i class="fas fa-info-circle"></i> <strong>Note:</strong> All fields marked with <span class="text-danger">*</span> are required.
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="d-grid gap-2 d-md-flex">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Register Patient
+                        </button>
+                        <a href="{{ url_for('home') }}" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Information Card -->
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="fas fa-question-circle"></i> Validation Rules</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li><strong>Name:</strong> Cannot be empty</li>
+                    <li><strong>Age:</strong> Must be a number between 1-150</li>
+                    <li><strong>Gender:</strong> Must select one option</li>
+                    <li><strong>Phone:</strong> Must be 10-15 digits</li>
+                    <li><strong>Disease:</strong> Cannot be empty</li>
+                    <li><strong>Address:</strong> Cannot be empty</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Client-side validation
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        let isValid = true;
+        
+        // Validate name
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+            isValid = false;
+        }
+        
+        // Validate age
+        const age = document.getElementById('age').value;
+        if (!age || age < 1 || age > 150 || isNaN(age)) {
+            isValid = false;
+        }
+        
+        // Validate phone
+        const phone = document.getElementById('phone').value.trim();
+        const phoneDigits = phone.replace(/\D/g, '');
+        if (!phone || phoneDigits.length < 10 || phoneDigits.length > 15) {
+            isValid = false;
+        }
+        
+        if (!isValid) {
+            e.preventDefault();
+            alert('Please fill all fields correctly!');
+        }
+    });
+</script>
+{% endblock %}
